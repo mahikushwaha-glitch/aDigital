@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-editorial: "Cormorant Garamond", serif;
+  
+  --color-brand-bg: #FCFAF7; /* Warm luxurious Alabaster */
+  --color-brand-secondary: #FFFFFF; /* Pure paper sheet */
+  --color-brand-accent: #4F46E5; /* Royal Indigo */
+  --color-brand-glow: #7C3AED;   /* Refined Amethyst */
+  --color-brand-cyan: #0D9488;   /* Precious Editorial Teal */
+}
+
+/* Custom global styles for smooth scrolling and ambient luxury aesthetics */
+html {
+  scroll-behavior: smooth;
+  background-color: #FCFAF7;
+  color: #1A1C23;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FCFAF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #EAE6DF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D5CFC5;
+}
+
+/* Grid & Noise effect backgrounds */
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(13, 148, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.04) 1px, transparent 1px);
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle 800px at 50% 200px, rgba(79, 70, 229, 0.05), transparent);
+}
+
+/* Glassmorphism Classes in premium Light Mode */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(13, 148, 136, 0.08);
+}
+
+.glass-navbar {
+  background: rgba(252, 250, 247, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Animations and marquees */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee-hover:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Glow Cards in light luxury aesthetics */
+.glow-card-container {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-card-container::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.25), rgba(13, 148, 136, 0.25));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glow-card-container:hover::before {
+  opacity: 1;
+}
+
+/* Sub-pixel render text */
+.subpixel-text {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide arrow inside input number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}

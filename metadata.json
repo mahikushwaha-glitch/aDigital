@@ -1,0 +1,6 @@
+{
+  "name": "aDigital",
+  "description": "A premium animated website for a modern web development and digital solutions agency with fluid motion, dynamic dashboards, bento work grid, and conversion flows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
